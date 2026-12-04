@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de alt text</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      background: #f8fafc;
+      color: #0f172a;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h2 { font-size: 1.15rem; color: #0f766e; margin-bottom: 14px; }
+    .exemplos { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .ex {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .ex:hover, .ex:focus-visible {
+      border-color: #0f766e;
+      transform: translateX(3px);
+      outline: 2px solid #0f766e;
+    }
+    .ex .img {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: monospace;
+      font-size: .84rem;
+      margin-bottom: 8px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ex .alt { font-size: .82rem; color: #475569; font-family: monospace; }
+    .ex .alt strong { color: #0f172a; }
+    .veredito {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 16px;
+      color: #e2e8f0;
+      font-size: .88rem;
+      line-height: 1.6;
+      min-height: 80px;
+    }
+    .veredito.bom { border-left: 5px solid #10b981; }
+    .veredito.ruim { border-left: 5px solid #ef4444; }
+    .veredito .titulo { color: #5eead4; font-weight: 700; display: block; margin-bottom: 6px; }
+    .veredito .fala { color: #f8fafc; }
+    .veredito .expl { color: #cbd5e1; display: block; margin-top: 6px; font-size: .82rem; }
+    .recomendacoes {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: .84rem;
+      color: #0f766e;
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+    .recomendacoes h4 { font-size: .8rem; text-transform: uppercase; margin-bottom: 8px; }
+    .recomendacoes ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h2>🖼️ Verificador de alt text</h2>
+  <div class="exemplos">
+    <button type="button" class="ex" onclick="avaliar('bom','Gráfico de barras mostrando vendas crescendo de janeiro a março','O texto descreve o que a imagem mostra e o dado relevante.')">
+      <div class="img">📊 [gráfico de barras]</div>
+      <div class="alt">✅ <strong>alt="Gráfico de barras mostrando vendas crescendo de janeiro a março"</strong></div>
+    </button>
+    <button type="button" class="ex" onclick="avaliar('ruim','produto.jpg','Nome de arquivo não descreve nada. O leitor anuncia apenas produto ponto jpg.')">
+      <div class="img">👕 [foto de camiseta]</div>
+      <div class="alt">❌ <strong>alt="produto.jpg"</strong></div>
+    </button>
+    <button type="button" class="ex" onclick="avaliar('ruim','imagem','Texto genérico — o leitor anuncia apenas imagem, sem informação útil.')">
+      <div class="img">🌆 [paisagem urbana]</div>
+      <div class="alt">❌ <strong>alt="imagem"</strong></div>
+    </button>
+    <button type="button" class="ex" onclick="avaliar('bom','','Vazio é correto quando a imagem é puramente decorativa: o leitor ignora sem ruído.')">
+      <div class="img">🎨 [divisor decorativo]</div>
+      <div class="alt">✅ <strong>alt=""</strong> (decorativo)</div>
+    </button>
+    <button type="button" class="ex" onclick="avaliar('ruim','clique aqui','Texto clique aqui não diz para onde o link leva. WCAG 2.4.4 exige contexto.')">
+      <div class="img">🔗 [imagem dentro de um link]</div>
+      <div class="alt">❌ <strong>alt="clique aqui"</strong></div>
+    </button>
+    <button type="button" class="ex" onclick="avaliar('bom','Camiseta de algodão orgânico na cor azul, modelo feminino, manga curta','Descreve produto, material, cor e corte — informação completa para quem não vê.')">
+      <div class="img">👚 [camiseta azul]</div>
+      <div class="alt">✅ <strong>alt="Camiseta de algodão orgânico na cor azul, modelo feminino, manga curta"</strong></div>
+    </button>
+  </div>
+
+  <div class="veredito" id="veredito" aria-live="polite">
+    <span class="titulo">💬 Resultado</span>
+    <span class="fala">Selecione um dos exemplos acima para ver a avaliação.</span>
+  </div>
+
+  <div class="recomendacoes">
+    <h4>📋 Boas práticas (apostila + WCAG)</h4>
+    <ul>
+      <li><strong>Imagem informativa:</strong> alt descreve o conteúdo e a intenção.</li>
+      <li><strong>Imagem decorativa:</strong> alt="" (vazio) evita leitura desnecessária.</li>
+      <li><strong>Imagem em link:</strong> o alt deve informar o destino do link.</li>
+      <li><strong>SEO + Acessibilidade:</strong> alt descritivo melhora a indexação de imagens.</li>
+    </ul>
+  </div>
+
+  <script>
+    function avaliar(tipo, alt, explicacao) {
+      var v = document.getElementById('veredito');
+      v.className = 'veredito ' + (tipo === 'bom' ? 'bom' : 'ruim');
+      var rotulo = tipo === 'bom' ? '✅ Alt adequado' : '❌ Alt com problema';
+      v.innerHTML =
+        '<span class="titulo">' + rotulo + '</span>' +
+        '<span class="fala">Leitor de tela anuncia: "' + (alt === '' ? '(imagem ignorada pelo leitor)' : alt) + '"</span>' +
+        '<span class="expl">' + explicacao + '</span>';
+    }
+  </script>
+</body>
+</html>

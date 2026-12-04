@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navegação por teclado</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      background: #f8fafc;
+      color: #0f172a;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    h2 { font-size: 1.15rem; color: #c2410c; margin-bottom: 14px; }
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .col h3 { font-size: .88rem; margin-bottom: 8px; }
+    .col.ruim h3 { color: #b91c1c; }
+    .col.bom h3 { color: #047857; }
+    .area { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 14px; }
+    .area.ruim { border-color: #fca5a5; }
+    .area.bom { border-color: #86efac; }
+    .area a, .area button, .area input {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: .86rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: #0f172a;
+      text-align: left;
+      box-sizing: border-box;
+    }
+    /* Anti-padrão intencional na coluna ruim para demonstração didática */
+    .area.ruim a:focus, .area.ruim button:focus, .area.ruim input:focus {
+      outline: none;
+      border-color: #cbd5e1;
+    }
+    /* Padrão correto WCAG 2.4.7 na coluna boa */
+    .area.bom a:focus-visible, .area.bom button:focus-visible, .area.bom input:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+      border-color: #0284c7;
+      background: #eff6ff;
+    }
+    .div-click {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 6px;
+      font-size: .85rem;
+      color: #475569;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+    .info {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: .85rem;
+      color: #78350f;
+      line-height: 1.6;
+    }
+    @media (max-width: 680px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h2>⌨️ Navegação por teclado — foco visível</h2>
+  <p style="font-size:.88rem;color:#475569;margin-bottom:14px">
+    Clique no primeiro item e pressione <kbd style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-family:monospace">Tab</kbd> para comparar o foco nas duas colunas.
+  </p>
+
+  <div class="layout">
+    <div class="col ruim">
+      <h3>❌ Foco invisível + DIV clicável</h3>
+      <div class="area ruim">
+        <a href="#demo" onclick="event.preventDefault()">Link importante</a>
+        <button type="button">Botão de envio</button>
+        <div class="div-click" onclick="alert('DIV clicada com mouse!')">⚠️ Área clicável (DIV: o Tab pula este item!)</div>
+        <input type="text" placeholder="Campo de texto">
+      </div>
+    </div>
+
+    <div class="col bom">
+      <h3>✅ Foco visível + elementos semânticos</h3>
+      <div class="area bom">
+        <a href="#demo" onclick="event.preventDefault()">Link importante</a>
+        <button type="button">Botão de envio</button>
+        <button type="button" style="background:#dcfce7;border-color:#047857" onclick="alert('Botão acionado via teclado ou mouse!')">Botão real (alcançável por Tab)</button>
+        <input type="text" placeholder="Campo de texto">
+      </div>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Por que importa:</strong> WCAG 2.4.7 exige foco visível para todos os elementos interativos. Pessoas que navegam sem mouse dependem do teclado. DIVs clicáveis <strong>não recebem foco</strong> — use sempre &lt;button&gt; ou &lt;a href&gt;.
+  </div>
+</body>
+</html>
